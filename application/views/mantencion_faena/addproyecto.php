@@ -1,0 +1,155 @@
+<div class="row">
+    <div class="col-md-12">
+      	<div class="box box-info">
+            <div class="box-header with-border">
+              	<img src="<?php echo site_url('resources/img/Apps-planner-icon.png');?>" width="30" height="30" alt="Registro Avance"> <h3 class="box-title">Generación del Registro de Mantención  </h3>
+            </div>
+            <?php echo form_open('mantencion_faena/addproyecto'); ?>
+          	<div class="box-body">
+          		<div class="row clearfix">
+          		    
+          		    <div class="col-md-6">
+						<label for="id_usuario" class="control-label"><span class="text-danger">*</span>Cliente</label>
+						<div class="form-group">
+							<select name="id_usuario" class="form-control">
+								<option value="">Seleccione Cliente</option>
+								<?php 
+								foreach($all_usuario as $usuario)
+								{
+									$selected = ($usuario['id_usuario'] == $this->input->post('id_usuario')) ? ' selected="selected"' : "";
+
+									echo '<option value="'.$usuario['id_usuario'].'" '.$selected.'>'.$usuario['nombre_usuario'].'</option>';
+								} 
+								?>
+							</select>
+							<span class="text-danger"><?php echo form_error('id_usuario');?></span>
+						</div>
+					</div>
+					
+          		    
+          		    	<div class="col-md-6">
+						<label for="id_faena" class="control-label"><span class="text-danger">*</span>Faena</label>
+						<div class="form-group">
+							<select name="id_faena" class="form-control">
+								<option value="">Seleccione Faena</option>
+								<?php 
+								foreach($all_faena as $faena)
+								{
+									$selected = ($faena['id_faena'] == $this->input->post('id_faena')) ? ' selected="selected"' : "";
+
+									echo '<option value="'.$faena['id_faena'].'" '.$selected.'>'.$faena['nombre_faena'].'</option>';
+								} 
+								?>
+							</select>
+							<span class="text-danger"><?php echo form_error('id_faena');?></span>
+						</div>
+					</div>
+          		    
+          		    
+          		    	<div class="col-md-6">
+						<label for="id_tipo_planta" class="control-label"><span class="text-danger">*</span>Planta</label>
+						<div class="form-group">
+							<select name="id_tipo_planta" class="form-control">
+								<option value="">Seleccione Planta</option>
+								<?php 
+								foreach($all_planta as $planta)
+								{
+									$selected = ($planta['id_tipo_planta'] == $this->input->post('id_tipo_planta')) ? ' selected="selected"' : "";
+
+									echo '<option value="'.$planta['id_tipo_planta'].'" '.$selected.'>'.$planta['tipo_planta'].'</option>';
+								} 
+								?>
+							</select>
+							<span class="text-danger"><?php echo form_error('id_tipo_planta');?></span>
+						</div>
+					</div>
+          		    
+          		    
+          		    
+          		    
+					<div class="col-md-6">
+						<label for="id_equipo" class="control-label"><span class="text-danger">*</span>Equipo</label>
+						<div class="form-group">
+							<select name="id_equipo" class="form-control">
+								<option value="">Seleccione Equipo</option>
+								<?php 
+								foreach($all_equipo as $equipo)
+								{
+									$selected = ($equipo['id_equipo'] == $this->input->post('id_equipo')) ? ' selected="selected"' : "";
+
+									echo '<option value="'.$equipo['id_equipo'].'" '.$selected.'>'.$equipo['nombre_equipo'].'</option>';
+								} 
+								?>
+							</select>
+							<span class="text-danger"><?php echo form_error('id_equipo');?></span>
+						</div>
+					</div> 
+				
+					<div class="col-md-6">
+						<label for="nombre_mantencion" class="control-label"><span class="text-danger">*</span>Nombre de Mantención</label>
+						<div class="form-group">
+							<input type="text" name="nombre_mantencion" value="<?php echo $this->input->post('nombre_mantencion'); ?>" class="form-control" id="nombre_mantencion" />
+							<span class="text-danger"><?php echo form_error('nombre_mantencion');?></span>
+						</div>
+					</div> 
+					
+					<div class="col-md-6">
+						<label for="fecha_inicio" class="control-label"><span class="text-danger">*</span>Fecha y Hora de Inicio</label>
+						<div class="form-group"> 
+							<input type='text' class="form-control" id='fecha_inicio' name="fecha_inicio" value="<?php echo $this->input->post('fecha_inicio'); ?>" />
+							<span class="text-danger"><?php echo form_error('fecha_inicio');?></span> 
+				 
+						</div>
+					</div> 
+					
+					<div class="col-md-6">
+						<label for="hora_mantencion_inicial" class="control-label"><span class="text-danger">*</span>Horas Mantención</label>
+						<div class="form-group">
+							<input type="text" name="hora_mantencion_inicial" value="<?php echo $this->input->post('hora_mantencion_inicial'); ?>" class="form-control" id="hora_mantencion_inicial" />
+							<span class="text-danger"><?php echo form_error('hora_mantencion_inicial');?></span>
+							
+						</div>
+					</div> 
+					
+					<!-- <div class="col-md-6">
+						<label for="hora_inicio" class="control-label"><span class="text-danger">*</span>Hora Inicio</label>
+						<div class="form-group">
+							<input type="text" name="hora_inicio" value="<?php //echo $this->input->post('hora_inicio'); ?>" class="form-control" id="hora_inicio" />
+							<span class="text-danger"><?php //echo form_error('hora_inicio');?></span>
+						</div>
+					</div> -->
+					<!-- <div class="col-md-6">
+						<label for="fecha_termino" class="control-label"><span class="text-danger">*</span>Fecha Termino</label>
+						<div class="form-group">
+							 
+							<input type='text' class="form-control" id='fecha_termino' name="fecha_termino" value="<?php //echo $this->input->post('fecha_termino'); ?>" />
+							<span class="text-danger"><?php //echo form_error('fecha_termino');?></span>
+						</div>
+					</div> -->
+					<!-- <div class="col-md-6">
+						<label for="hora_termino" class="control-label"><span class="text-danger">*</span>Hora Termino</label>
+						<div class="form-group">
+							<input type="text" name="hora_termino" value="<?php //echo $this->input->post('hora_termino'); ?>" class="form-control" id="hora_termino" />
+							<span class="text-danger"><?php //echo form_error('hora_termino');?></span>
+						</div>
+					</div> -->
+					<div class="col-md-6">
+						<label for="cantidad_turnos" class="control-label"><span class="text-danger">*</span>Cantidad de Turnos</label>
+						<div class="form-group">
+							<input type="text" name="cantidad_turnos" value="<?php echo $this->input->post('cantidad_turnos'); ?>" class="form-control" id="cantidad_turnos" />
+							<span class="text-danger"><?php echo form_error('cantidad_turnos');?></span>
+							
+						</div>
+					</div>
+				</div>
+			</div>
+          	<div class="box-footer">
+            	<button type="submit" class="btn btn-success">
+            		<i class="fa fa-arrow-right"></i> Siguente
+            	</button>
+          	</div>
+            <?php echo form_close(); ?>
+      	</div>
+    </div>
+</div>
+
